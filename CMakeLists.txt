@@ -18,21 +18,5 @@ if(NOT EXISTS "${XTKIT_DIR}/CMakeLists.txt")
 endif()
 add_subdirectory("${XTKIT_DIR}" xtkit)
 
-file(GLOB_RECURSE MOD_SOURCES CONFIGURE_DEPENDS src/*.cpp src/*.h)
-
-add_library(ThatAliensDarkDescentMod MODULE ${MOD_SOURCES})
-set_target_properties(ThatAliensDarkDescentMod PROPERTIES SUFFIX ".asi")
-target_include_directories(ThatAliensDarkDescentMod PRIVATE src)
-target_compile_definitions(ThatAliensDarkDescentMod PRIVATE MOD_VERSION="${PROJECT_VERSION}")
-# Release keeps a PDB for reading crash reports. It is never shipped.
-target_compile_options(ThatAliensDarkDescentMod PRIVATE /W4 /WX /permissive- /utf-8 /MP $<$<CONFIG:Release>:/Zi>)
-target_link_options(ThatAliensDarkDescentMod PRIVATE $<$<CONFIG:Release>:/DEBUG /OPT:REF /OPT:ICF>)
-target_link_libraries(ThatAliensDarkDescentMod PRIVATE xtkit::xtkit)
+xtkit_mod(ThatAliensDarkDescentMod)
 xtkit_unreal(ThatAliensDarkDescentMod ENGINE 4.27 LAYOUT game/layout.h)
-
-# The dev preset turns this on. A release build never has the loader.
-option(MOD_HOTLOAD "Build ThatAliensDarkDescentModDev.asi, which reloads the mod in a running game" OFF)
-if(MOD_HOTLOAD)
-    xtkit_hotload(ThatAliensDarkDescentMod)
-    xtkit_shots(ThatAliensDarkDescentMod)
-endif()
