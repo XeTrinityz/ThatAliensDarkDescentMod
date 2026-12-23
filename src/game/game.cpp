@@ -9,8 +9,8 @@
 #include <vector>
 #include <windows.h>
 
-#include "core/engine.h"
-#include "core/gamethread.h"
+#include "xt/unreal/engine.h"
+#include "xt/unreal/gamethread.h"
 #include "tadm.h"
 #include "xt/core/log.h"
 
@@ -102,8 +102,8 @@ namespace tadm::game
                 if (engine::NameEquals(ue::NameOf(field), property))
                 {
                     const auto byte = static_cast<size_t>(ue::OffsetOf(reinterpret_cast<const ue::FProperty*>(field))) +
-                                      ue::Read<uint8_t>(field, ue::off::BoolPropertyByteOffset);
-                    return (ue::Read<uint8_t>(object, byte) & ue::Read<uint8_t>(field, ue::off::BoolPropertyFieldMask)) != 0;
+                                      ue::Read<uint8_t>(field, xt::unreal::off::BoolPropertyByteOffset);
+                    return (ue::Read<uint8_t>(object, byte) & ue::Read<uint8_t>(field, xt::unreal::off::BoolPropertyFieldMask)) != 0;
                 }
         return std::nullopt;
     }
@@ -322,7 +322,7 @@ namespace tadm::game
     ue::UObject* Defaults(std::string_view className)
     {
         const auto type = engine::FindClass(className);
-        return type ? ue::Read<ue::UObject*>(type, ue::off::ClassDefaultObject) : nullptr;
+        return type ? ue::Read<ue::UObject*>(type, xt::unreal::off::ClassDefaultObject) : nullptr;
     }
 
     ue::UObject* Spawn(ue::UObject* context, std::string_view className, const ue::FTransform& transform)
@@ -399,7 +399,7 @@ namespace tadm::game
 
     Params::Params(ue::UFunction* target)
         // The game reads the parameters buffer even for functions that take none.
-        : function(target), buffer(static_cast<size_t>(std::max(ue::Read<int32_t>(target, ue::off::StructSize), 1)))
+        : function(target), buffer(static_cast<size_t>(std::max(ue::Read<int32_t>(target, xt::unreal::off::StructSize), 1)))
     {
     }
 

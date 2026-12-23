@@ -14,6 +14,11 @@ namespace xt::scan {}
 namespace xt::ticker {}
 namespace xt::toast {}
 namespace xt::tomlfile {}
+namespace xt::unreal::cvar {}
+namespace xt::unreal::engine {}
+namespace xt::unreal::gamethread {}
+namespace xt::unreal::reflect {}
+namespace xt::unreal::ue {}
 
 namespace tadm
 {
@@ -27,6 +32,11 @@ namespace tadm
     namespace ticker = xt::ticker;
     namespace toast = xt::toast;
     namespace tomlfile = xt::tomlfile;
+    namespace cvar = xt::unreal::cvar;
+    namespace engine = xt::unreal::engine;
+    namespace gamethread = xt::unreal::gamethread;
+    namespace reflect = xt::unreal::reflect;
+    namespace ue = xt::unreal::ue;
 
     using xt::Browser;
     using xt::Button;

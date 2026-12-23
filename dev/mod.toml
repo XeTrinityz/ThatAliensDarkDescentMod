@@ -1,0 +1,18 @@
+# What xtkit's dev/pack.py puts in the release zip.
+name = "That Aliens Dark Descent Mod"
+folder = "ASF/Binaries/Win64"
+exe = "AliensDarkDescentGameSteam-Win64-Shipping.exe"
+install = '''
+That Aliens Dark Descent Mod {version} for Aliens: Dark Descent (Steam)
+
+1. Copy the ASF folder from this zip into your AliensDarkDescent folder and let it merge.
+   You end up with winmm.dll next to
+   AliensDarkDescentGameSteam-Win64-Shipping.exe in ASF\Binaries\Win64,
+   and plugins\ThatAliensDarkDescentMod.asi beside it.
+   If another mod already gave you an ASI loader, keep yours and copy only the plugins folder.
+2. Start the game. Press F1 to open the menu, or press both sticks in on a controller.
+
+Settings and logs are kept in plugins\ThatAliensDarkDescentMod.
+To remove the mod, delete plugins\ThatAliensDarkDescentMod.asi and the plugins\ThatAliensDarkDescentMod folder.
+Delete winmm.dll too, unless another mod uses it.
+'''

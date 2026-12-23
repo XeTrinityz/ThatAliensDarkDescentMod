@@ -95,7 +95,7 @@ The mod builds on xtkit. Clone it into `external\xtkit`, or set `XTKIT_DIR` to a
 ```
 git clone https://github.com/XeTrinityz/xtkit.git external/xtkit
 powershell -NoProfile -ExecutionPolicy Bypass -File dev/build.ps1 -Preset release
-python dev/pack.py
+python external/xtkit/dev/pack.py
 ```
 
 The zip is written to `dist`. `pack.py` needs `pefile` (`pip install pefile`).

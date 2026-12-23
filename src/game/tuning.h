@@ -7,8 +7,8 @@
 #include <string>
 #include <vector>
 
-#include "core/engine.h"
-#include "core/ue.h"
+#include "xt/unreal/engine.h"
+#include "xt/unreal/ue.h"
 #include "tadm.h"
 
 // Numbers the game reads live from its config assets, held at something else while a row is on. The assets are shared

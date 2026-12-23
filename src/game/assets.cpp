@@ -7,8 +7,8 @@
 #include <map>
 #include <utility>
 
-#include "core/engine.h"
-#include "core/reflect.h"
+#include "xt/unreal/engine.h"
+#include "xt/unreal/reflect.h"
 #include "game/game.h"
 
 namespace tadm::assets

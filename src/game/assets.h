@@ -3,7 +3,7 @@
 #include <string>
 #include <string_view>
 
-#include "core/ue.h"
+#include "xt/unreal/ue.h"
 #include "tadm.h"
 
 // What the game's data assets call themselves. Game thread only. Every text is read once and kept, since reading one leaves

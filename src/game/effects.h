@@ -4,8 +4,8 @@
 #include <string_view>
 #include <vector>
 
-#include "core/engine.h"
-#include "core/ue.h"
+#include "xt/unreal/engine.h"
+#include "xt/unreal/ue.h"
 #include "tadm.h"
 
 // The game's own effects. Perks, wounds, drugs and stress all work through them: an effect sits on a marine, the squad, an

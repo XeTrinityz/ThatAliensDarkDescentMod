@@ -28,9 +28,11 @@ target_compile_definitions(ThatAliensDarkDescentMod PRIVATE MOD_VERSION="${PROJE
 target_compile_options(ThatAliensDarkDescentMod PRIVATE /W4 /WX /permissive- /utf-8 /MP $<$<CONFIG:Release>:/Zi>)
 target_link_options(ThatAliensDarkDescentMod PRIVATE $<$<CONFIG:Release>:/DEBUG /OPT:REF /OPT:ICF>)
 target_link_libraries(ThatAliensDarkDescentMod PRIVATE xtkit::xtkit)
+xtkit_unreal(ThatAliensDarkDescentMod ENGINE 4.27 LAYOUT game/layout.h)
 
 # The dev preset turns this on. A release build never has the loader.
 option(MOD_HOTLOAD "Build ThatAliensDarkDescentModDev.asi, which reloads the mod in a running game" OFF)
 if(MOD_HOTLOAD)
     xtkit_hotload(ThatAliensDarkDescentMod)
+    xtkit_shots(ThatAliensDarkDescentMod)
 endif()

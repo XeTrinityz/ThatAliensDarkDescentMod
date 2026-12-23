@@ -8,8 +8,8 @@
 #include <string>
 #include <string_view>
 
-#include "core/reflect.h"
-#include "core/ue.h"
+#include "xt/unreal/reflect.h"
+#include "xt/unreal/ue.h"
 #include "tadm.h"
 
 // The game's own objects. Everything here except HasSave, InMission and OnOtago runs on the game thread.

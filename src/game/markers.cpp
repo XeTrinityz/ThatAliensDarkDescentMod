@@ -15,8 +15,8 @@
 
 #include <imgui.h>
 
-#include "core/engine.h"
-#include "core/reflect.h"
+#include "xt/unreal/engine.h"
+#include "xt/unreal/reflect.h"
 #include "game/assets.h"
 #include "game/game.h"
 #include "xt/core/log.h"

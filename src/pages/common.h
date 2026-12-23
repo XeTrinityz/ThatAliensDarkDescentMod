@@ -9,9 +9,9 @@
 #include <vector>
 #include <windows.h>
 
-#include "core/engine.h"
-#include "core/gamethread.h"
-#include "core/reflect.h"
+#include "xt/unreal/engine.h"
+#include "xt/unreal/gamethread.h"
+#include "xt/unreal/reflect.h"
 #include "features/track.h"
 #include "game/effects.h"
 #include "game/game.h"
