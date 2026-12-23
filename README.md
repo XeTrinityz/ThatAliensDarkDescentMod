@@ -75,7 +75,6 @@ Send `ThatAliensDarkDescentMod.log` from the run where it went wrong. If the gam
 
 ## Known limits
 
-- HDR isn't handled. The menu is drawn for SDR.
 - Saves made with Save Now only show in the mod's own list. The game's load menu doesn't list them, so load one from the mod and let the game save before you take the mod out.
 - The Launch Mission button can show the old number of deployments until you change rooms.
 - Aggressiveness, Infestation Level and Reveal Map stay in your save once it's written.
