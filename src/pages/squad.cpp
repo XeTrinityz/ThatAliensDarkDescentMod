@@ -85,7 +85,7 @@ namespace tadm::pages
 
         Toggle* EndlessCommand()
         {
-            auto* row = catalog::Make<Toggle>("squad.supplies.command", "Endless Command Points", "Skills never run you dry");
+            auto* row = catalog::Make<Toggle>("squad.supplies.command", "Infinite Command Points", "Skills never run you dry");
             Lock(*row, nullptr, &game::InMission);
             row->tick = [pace = Pace(200)]() mutable {
                 if (!pace.Due() || !game::InMission())
@@ -100,7 +100,7 @@ namespace tadm::pages
         // Whole and not a share, since each shot costs one.
         Toggle* EndlessAmmo()
         {
-            auto* row = catalog::Make<Toggle>("squad.weapons.ammo", "Endless Ammo", "Firing doesn't use any up");
+            auto* row = catalog::Make<Toggle>("squad.weapons.ammo", "Infinite Ammo", "Firing doesn't use any up");
             HoldEffect(row, &game::Marines, [](Toggle*) {
                 return effects::Recipe{{}, {}, {{"Stat.Weapon.AmmoCostPerFire", effects::Op::Set, 0}}};
             });
@@ -113,15 +113,15 @@ namespace tadm::pages
         auto& page = catalog::AddPage("Squad", "users");
         auto& tab = catalog::AddTab(page, "General");
         catalog::Add(tab, "Survival",
-            {StateToggle("squad.survival.god", "God Mode", "Nothing wounds or kills your squad", &game::Marines,
+            {StateToggle("squad.survival.god", "Invincibility", "Nothing wounds or kills your squad", &game::Marines,
                  {"State.Character.ImmuneToWound", "State.Character.ImmuneToDeath"}),
                 StateToggle("squad.survival.stress", "No Stress", "Nobody panics", &game::Marines, {"State.Character.ImmuneToStress"}),
-                StateToggle("squad.survival.unseen", "Unseen", "Nothing notices or attacks the squad", &game::Marines,
+                StateToggle("squad.survival.unseen", "Ignored by Enemies", "Nothing notices or attacks the squad", &game::Marines,
                     {"State.Character.Undetectable", "State.Character.Targeted.Disable"}),
                 PostButton("squad.survival.heal", "Heal Squad", "Life, armor, wounds and stress", &game::InMission, &Heal)})
             .Look("shield", "rose");
         catalog::Add(tab, "Movement",
-            {StatSlider("squad.move.speed", "Movement Speed", "How fast the squad walks and runs", 50, 300, 10, &game::Marines,
+            {StatSlider("squad.move.speed", "Move Speed", "How fast the squad walks and runs", 50, 300, 10, &game::Marines,
                 {"Stat.Character.MovementSpeed"})})
             .Look("footsteps", "cyan");
         catalog::Add(tab, "Weapons",
@@ -139,7 +139,7 @@ namespace tadm::pages
                     {"Stat.Weapon.Range"})})
             .Look("crosshair", "amber");
         catalog::Add(tab, "Supplies",
-            {StateToggle("squad.supplies.endless", "Endless Supplies", "Using tools and medkits costs nothing", &JustSquad,
+            {StateToggle("squad.supplies.endless", "Infinite Supplies", "Using tools and medkits costs nothing", &JustSquad,
                  {"State.Character.InfiniteResources"}),
                 EndlessCommand(), AddSupply("ammo", "Add Ammo Clips", "For reloading", "Supplies.AmmoClip", 50, 5),
                 AddSupply("tools", "Add Tools", "For welding, repairs and hacking", "Supplies.Tool", 50, 5),

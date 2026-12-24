@@ -77,8 +77,8 @@ namespace tadm::pages
 
         Button* KillNearby()
         {
-            auto* range = catalog::Make<Slider>("mission.enemies.killrange", "Range", "How far it reaches", 10.0f, 200.0f, 10.0f, 50.0f, "m");
-            auto* row = JobButton("mission.enemies.kill", "Kill Nearby", "Drops every enemy around the squad", [range] {
+            auto* range = catalog::Make<Slider>("mission.enemies.killrange", "Range", "How far it reaches", 10.0f, 200.0f, 10.0f, 50.0f, " m");
+            auto* row = JobButton("mission.enemies.kill", "Kill Nearby Enemies", "Drops every enemy around the squad", [range] {
                 PostJob([range] {
                     const auto marines = game::Marines();
                     const auto me = marines.empty() ? std::nullopt : game::Where(marines.front());
@@ -96,7 +96,7 @@ namespace tadm::pages
                             ++killed;
                     }
                     if (!killed)
-                        return Alert(L"No enemies in range");
+                        return Alert(L"No enemies nearby");
                     Tell(std::format(L"{} killed", killed));
                 });
             });
@@ -300,7 +300,7 @@ namespace tadm::pages
                 markers::Rows rows;
                 rows.shown = catalog::Make<Toggle>(id, label, help);
                 Lock(*rows.shown, nullptr, &game::InMission);
-                rows.range = catalog::Make<Slider>(id + "range", "Range", "How far away they show", 10.0f, 500.0f, 10.0f, range, "m");
+                rows.range = catalog::Make<Slider>(id + "range", "Range", "How far away they show", 10.0f, 500.0f, 10.0f, range, " m");
                 rows.style = xt::markers::ShowRow(id + "style");
                 rows.shown->options.push_back(rows.range);
                 rows.shown->options.push_back(rows.style);
@@ -318,7 +318,7 @@ namespace tadm::pages
             const auto supplies = kind("supplies", "Supplies", "Ammo, tools, medkits and sentries", 150);
             const auto loot = kind("loot", "Materials and Samples", "What the Otago needs", 150);
             const auto terminals = kind("terminals", "Terminals", "Consoles you can use", 150);
-            const auto exits = kind("exits", "Lifts and Exits", "Ways to another level", 500);
+            const auto exits = kind("exits", "Exits", "Ways to another level", 500);
             catalog::Add(tab, "Threats", {enemies.shown, eggs.shown, vents.shown}).Look("skull", "rose");
             catalog::Add(tab, "Things to Find", {survivors.shown, supplies.shown, loot.shown}).Look("search", "emerald");
             catalog::Add(tab, "Places", {objectives.shown, terminals.shown, exits.shown}).Look("map-pin", "cyan");

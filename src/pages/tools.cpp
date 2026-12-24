@@ -139,7 +139,7 @@ namespace tadm::pages
                     return params.Set("_SaveName", ue::FString{name.c_str(), size, size}) && params.Set("_SaveGameType", Manual) &&
                            params.Set("_bForce", false);
                 }))
-                return Alert(L"Not available in this version");
+                return Alert(L"Not in this game version. Check for an update");
             Refill(browser);
             Tell(L"Saved");
         }
@@ -246,7 +246,7 @@ namespace tadm::pages
 
         Slider* FieldOfView()
         {
-            auto* row = catalog::Make<Slider>("tools.camera.fov", "Field of View", "The game uses 90", 40.0f, 130.0f, 5.0f, 90.0f, "");
+            auto* row = catalog::Make<Slider>("tools.camera.fov", "Field of View", "The game uses 90", 40.0f, 130.0f, 5.0f, 90.0f, "\xC2\xB0");
             Lock(*row, nullptr, &game::InMission);
             row->tick = [row] {
                 const auto lens = game::Part(Camera(), "Camera");

@@ -80,7 +80,7 @@ namespace tadm::pages
             auto* row = Adder(id, label, help, most, 1, 1, [function, field, sign](int32_t count) {
                 const auto before = game::Read<int32_t>(game::State(), State, field);
                 if (!before || !game::Call(game::GameMode(), function, [&](game::Params& params) { return params.Set("_Delta", count * sign); }))
-                    return Alert(L"Not available in this version");
+                    return Alert(L"Not in this game version. Check for an update");
                 const auto now = game::Read<int32_t>(game::State(), State, field).value_or(*before);
                 if (now == *before)
                     return Alert(L"The game didn't change it");
@@ -96,7 +96,7 @@ namespace tadm::pages
             auto* row = Adder("otago.campaign.deployments", "Add Deployments", "More missions before the day ends", 5, 1, 1, [](int32_t count) {
                 const auto offset = reflect::Offset(State, "DeploymentsLeft");
                 if (!offset || !game::State())
-                    return Alert(L"Not available in this version");
+                    return Alert(L"Not in this game version. Check for an update");
                 const int32_t now = ue::Read<int32_t>(game::State(), static_cast<size_t>(*offset)) + count;
                 // One more, which the game then takes off itself. That's what updates its screens.
                 const int32_t written = now + 1;
