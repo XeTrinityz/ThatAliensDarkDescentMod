@@ -7,6 +7,7 @@
 XT_MOD({
     .game = "Aliens Dark Descent",
     .version = MOD_VERSION,
+    .download = "https://www.nexusmods.com/aliensdarkdescent/mods/99",
     .pages = &tadm::pages::Add,
     .loaded = &tadm::pages::Loaded,
     .start = &tadm::start::Start,
