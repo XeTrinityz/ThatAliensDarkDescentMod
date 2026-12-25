@@ -14,6 +14,7 @@ namespace xt::scan {}
 namespace xt::ticker {}
 namespace xt::toast {}
 namespace xt::tomlfile {}
+namespace xt::unreal::camera {}
 namespace xt::unreal::cvar {}
 namespace xt::unreal::engine {}
 namespace xt::unreal::gamethread {}
@@ -32,6 +33,7 @@ namespace tadm
     namespace ticker = xt::ticker;
     namespace toast = xt::toast;
     namespace tomlfile = xt::tomlfile;
+    namespace camera = xt::unreal::camera;
     namespace cvar = xt::unreal::cvar;
     namespace engine = xt::unreal::engine;
     namespace gamethread = xt::unreal::gamethread;

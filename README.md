@@ -56,11 +56,15 @@ Both layouts take these keys. While the keyboard and mouse layout has the mouse,
 
 The game keeps running while the menu is open. You can change the open key in Settings, and turn off opening with the sticks there too. The welcome screen lets you pick another key for looking around.
 
+### Hotkeys
+
+With keyboard and mouse, point at a switch, slider, choice or button, press B and then the key you want, like F2 or Shift + F2. You can also click the small keycap after its name. Backspace takes it off again. The key works with the menu open or closed, and a message says what it did. On a slider it goes between the normal value and yours.
+
 ## Settings and logs
 
 Everything lives in `Win64\plugins\ThatAliensDarkDescentMod`.
 
-- `settings.toml` holds your settings. Delete it to go back to defaults.
+- `settings.toml` holds your settings and hotkeys. Delete it to go back to defaults.
 - `logs\ThatAliensDarkDescentMod.log` is this run. `logs\ThatAliensDarkDescentMod.prev.log` is the run before.
 
 When the game starts, the mod asks GitHub if there's a newer version and tells you if there is. It never downloads anything. Turn it off with Check for Updates in Settings, on the About tab.

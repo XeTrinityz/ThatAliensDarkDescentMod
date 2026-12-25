@@ -4,8 +4,6 @@
 #include <cmath>
 #include <cstdint>
 #include <format>
-#include <mutex>
-#include <numbers>
 #include <optional>
 #include <string>
 #include <unordered_map>
@@ -15,6 +13,7 @@
 
 #include <imgui.h>
 
+#include "xt/unreal/camera.h"
 #include "xt/unreal/engine.h"
 #include "xt/unreal/reflect.h"
 #include "game/assets.h"
@@ -70,13 +69,6 @@ namespace tadm::markers
             std::string label;
         };
 
-        struct View
-        {
-            ue::FVector location;
-            ue::FRotator rotation;
-            float fov = 90;
-        };
-
         std::array<Rows, Kinds> rows{};
 
         // Game thread. What the last whole search found, and what the one going on has so far.
@@ -87,13 +79,16 @@ namespace tadm::markers
         ULONGLONG searchAgain = 0;
         engine::Weak searchedWorld;
         ULONGLONG drawnAt = 0;
+        // The markers on screen, and which of them are on something that moves.
+        struct Mover
+        {
+            size_t marker;
+            engine::Weak actor;
+        };
+        std::vector<xt::markers::Marker> drawn;
+        std::vector<Mover> movers;
         ULONGLONG askedUntil = 0;
 
-        std::mutex lock;
-        engine::Weak camera;
-        int32_t povLocation = -1;
-        int32_t povRotation = -1;
-        int32_t povFov = -1;
         bool shown = false;
 
         bool Asked()
@@ -384,51 +379,39 @@ namespace tadm::markers
             if (!shown)
                 return;
             xt::markers::Set(Name, {});
-            std::scoped_lock guard(lock);
+            drawn.clear();
+            movers.clear();
+            camera::Follow(nullptr);
             shown = false;
-            camera = {};
         }
 
-        // Render thread. The camera is read as each frame is drawn, since one from the last tick makes the markers shake.
-        bool OnScreen(const float* position, float& x, float& y)
-        {
-            static int readAt = -1;
-            static std::optional<View> view;
-            if (const int frame = ImGui::GetFrameCount(); frame != readAt)
-            {
-                readAt = frame;
-                view.reset();
-                std::scoped_lock guard(lock);
-                if (const auto manager = shown ? camera.Get() : nullptr)
-                    view = View{ue::Read<ue::FVector>(manager, static_cast<size_t>(povLocation)),
-                        ue::Read<ue::FRotator>(manager, static_cast<size_t>(povRotation)),
-                        ue::Read<float>(manager, static_cast<size_t>(povFov))};
-            }
-            const ImVec2 screen = ImGui::GetIO().DisplaySize;
-            if (!view || screen.x < 1 || screen.y < 1)
-                return false;
+        // A person is found by their middle, and a marker there covers them.
+        constexpr double OverHead = 110;
 
-            constexpr double Radians = std::numbers::pi / 180.0;
-            const double cp = std::cos(view->rotation.Pitch * Radians), sp = std::sin(view->rotation.Pitch * Radians);
-            const double cy = std::cos(view->rotation.Yaw * Radians), sy = std::sin(view->rotation.Yaw * Radians);
-            const double cr = std::cos(view->rotation.Roll * Radians), sr = std::sin(view->rotation.Roll * Radians);
-            const double dx = position[0] - view->location.X, dy = position[1] - view->location.Y, dz = position[2] - view->location.Z;
-            const double depth = dx * cp * cy + dy * cp * sy + dz * sp;
-            if (depth < 1)
-                return false;
-            const double right = dx * (sr * sp * cy - cr * sy) + dy * (sr * sp * sy + cr * cy) - dz * sr * cp;
-            const double up = -dx * (cr * sp * cy + sr * sy) + dy * (cy * sr - cr * sp * sy) + dz * cr * cp;
-            const double wide = std::tan(view->fov * Radians / 2) * depth;
-            x = static_cast<float>(0.5 + right / wide / 2);
-            y = static_cast<float>(0.5 - up / wide / 2 * screen.x / screen.y);
-            return x >= 0 && x <= 1 && y >= 0 && y <= 1;
+        // Every frame, or a marker stutters behind whoever it's on.
+        void Move()
+        {
+            if (movers.empty())
+                return;
+            for (const auto& mover : movers)
+            {
+                const auto actor = mover.actor.Get();
+                const auto at = actor ? game::Where(actor) : std::nullopt;
+                if (!at)
+                    continue;
+                auto& position = drawn[mover.marker].position;
+                position[0] = static_cast<float>(at->X);
+                position[1] = static_cast<float>(at->Y);
+                position[2] = static_cast<float>(at->Z + OverHead);
+            }
+            xt::markers::Set(Name, drawn);
         }
 
         void Show()
         {
             const ULONGLONG now = GetTickCount64();
             if (now - drawnAt < DrawStep)
-                return;
+                return Move();
             drawnAt = now;
             const auto manager = game::Read<ue::UObject*>(game::Controller(), "PlayerController", "PlayerCameraManager").value_or(nullptr);
             const auto me = manager ? SquadAt() : std::nullopt;
@@ -439,21 +422,11 @@ namespace tadm::markers
                 game::Return<bool>(controller, "IsInCinematicMode").value_or(false);
             if (!me || covered)
                 return Hide();
-            if (povLocation < 0)
-            {
-                const auto at = [](std::string_view field) {
-                    return reflect::NestedOffset("PlayerCameraManager", {"CameraCachePrivate", "POV", field}).value_or(-1);
-                };
-                const auto rotation = at("Rotation"), fov = at("FOV"), location = at("Location");
-                if (location < 0 || rotation < 0 || fov < 0)
-                    return;
-                std::scoped_lock guard(lock);
-                povRotation = rotation;
-                povFov = fov;
-                povLocation = location;
-            }
+            if (!camera::Follow(manager))
+                return Hide();
 
-            std::vector<xt::markers::Marker> list;
+            drawn.clear();
+            movers.clear();
             for (auto& point : points)
             {
                 const auto actor = point.actor.Get();
@@ -473,8 +446,6 @@ namespace tadm::markers
                 xt::markers::Marker marker;
                 marker.position[0] = static_cast<float>(point.at.X);
                 marker.position[1] = static_cast<float>(point.at.Y);
-                // A person is found by their middle, and a marker there covers them.
-                constexpr double OverHead = 110;
                 marker.position[2] = static_cast<float>(point.at.Z + (person ? OverHead : 0));
                 const auto& type = Types[static_cast<size_t>(point.kind)];
                 marker.colour = type.colour;
@@ -485,21 +456,19 @@ namespace tadm::markers
                     marker.bar = HealthOf(actor);
                 marker.label = point.label;
                 marker.distance = metres;
-                list.push_back(std::move(marker));
+                if (person)
+                    movers.push_back({drawn.size(), engine::MakeWeak(ActorOf(actor))});
+                drawn.push_back(std::move(marker));
             }
-            {
-                std::scoped_lock guard(lock);
-                camera = engine::MakeWeak(manager);
-                shown = true;
-            }
-            xt::markers::Set(Name, std::move(list));
+            shown = true;
+            xt::markers::Set(Name, drawn);
         }
     }
 
     void Use(const std::array<Rows, Kinds>& each)
     {
         rows = each;
-        xt::markers::SetProjector(&OnScreen);
+        xt::markers::SetProjector(&camera::Project);
     }
 
     void Update()
