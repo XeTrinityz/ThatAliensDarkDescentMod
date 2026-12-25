@@ -1,0 +1,34 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    env:
+      VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}\vcpkg-cache
+    steps:
+      - uses: actions/checkout@v7
+
+      # Pinned, so a change in the kit can't break this build. Move it along with the mod.
+      - uses: actions/checkout@v7
+        with:
+          repository: XeTrinityz/xtkit
+          ref: b7582690d10a212645879db3cf593ee16879a64a
+          path: external/xtkit
+
+      - uses: actions/cache@v6
+        with:
+          path: vcpkg-cache
+          key: vcpkg-${{ runner.os }}-${{ hashFiles('vcpkg.json') }}
+
+      - run: New-Item -ItemType Directory -Force vcpkg-cache
+
+      - run: dev/build.ps1 -Preset release

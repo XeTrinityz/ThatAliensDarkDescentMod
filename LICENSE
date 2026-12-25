@@ -1,0 +1,33 @@
+Copyright (c) 2026 XeTrinityz. All rights reserved.
+
+"The Software" means the source code, builds and other files in this
+repository, and the releases made from them.
+
+You may, free of charge and for your own personal, non-commercial use:
+
+- download, install and run the Software
+- read the source code, and build it unmodified
+
+Anything else needs written permission from XeTrinityz first. Without it, you
+may not:
+
+- re-upload, mirror, share or otherwise distribute the Software, changed or not
+- sell the Software, or put it behind a payment or a paid membership
+- modify the Software, or use any part of it in another project
+- remove or change this notice, or present the Software as your own work
+
+Exceptions:
+
+- Third-party components keep their own licenses. Nothing here limits the
+  rights those licenses give you.
+- Versions that were released under the MIT License stay available under it.
+- Nothing here limits rights that GitHub's Terms of Service give its users, or
+  rights that the law gives you and that a license can't take away.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

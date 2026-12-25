@@ -1,0 +1,14 @@
+{
+  "name": "thataliensdarkdescentmod",
+  "version": "1.0.0",
+  "builtin-baseline": "bb3e70af7137ae518be7b21d12635ed1735342df",
+  "dependencies": [
+    {
+      "name": "imgui",
+      "features": ["dx11-binding", "dx12-binding", "win32-binding", "freetype"]
+    },
+    "minhook",
+    "nlohmann-json",
+    "tomlplusplus"
+  ]
+}
